@@ -1,0 +1,9 @@
+:root{
+    --font_family: 'Roboto', sans-serif;
+    --width: 200px;
+    --font_title_color:  rgb(69, 69, 70);
+    --font_banner_color: rgb(119, 119, 122);
+    --border_color: rgb(192, 192, 192);
+    --menu_title_size:1rem;
+    --menu_subtitle_size: 0.8rem
+}

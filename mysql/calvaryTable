@@ -1,0 +1,61 @@
+CREATE TABLE IF NOT EXISTS staff (
+    staffID INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(20) NOT NULL,
+    firstname VARCHAR(20) NOT NULL,
+    lastname VARCHAR(20) NOT NULL,
+    role ENUM('admin','pcw','RN','manager')  NOT NULL,
+    password VARCHAR(14) NOT NULL,
+    dateCreated DATETIME
+    );
+    
+CREATE TABLE IF NOT EXISTS resident (
+    residentID INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(20) NOT NULL,
+    firstname VARCHAR(20) NOT NULL,
+    lastname VARCHAR(20) NOT NULL,
+    address VARCHAR(50) NOT NULL,
+    dateBirth DATE,
+    gender ENUM('MALE','FEMALE'),
+    medicalBackground VARCHAR(255),
+    dietaryRequirements VARCHAR(255),
+    roomNumber VARCHAR(3),
+    emergencyContact VARCHAR(10),
+    admissionDate DATE,
+    dischargeDate DATE,
+    notes VARCHAR(255)
+    );
+    
+    
+CREATE TABLE IF NOT EXISTS practitioner(
+    practitionerID INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(20) NOT NULL,
+    firstname VARCHAR(20) NOT NULL,
+    lastname VARCHAR(20) NOT NULL,
+    category ENUM('GP', 'SPECIALIST'),
+    totalResident INT
+    );
+
+CREATE TABLE careServices(
+    careID INT PRIMARY KEY AUTO_INCREMENT,
+    careType VARCHAR(50) NOT NULL,
+    description VARCHAR(255), 
+    notes VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS residentCare (
+    resCareID INT PRIMARY KEY AUTO_INCREMENT,
+    residentID INT, 
+    careID INT, 
+    careDate DATE,
+    careTime DATETIME,
+    notes VARCHAR(255),
+    FOREIGN KEY (residentID) PREFERENCES resident(residentID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (careID) PREFERENCES careServices (careID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+
+
+);
+

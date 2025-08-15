@@ -1,0 +1,44 @@
+footer{
+    margin-top: 100px;
+    background-color: rgb(66, 66, 210);
+    padding: 30px 30px 50px 30px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    
+}
+
+footer .foot-menu{
+    display: flex;
+    align-items: center;
+}
+
+footer .foot-menu ul{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ul li a{
+    color:aliceblue;
+    font-size: .8rem;
+}
+
+footer .foot-logo{
+    display: flex;
+    flex-direction:column;
+    justify-content: center;
+}
+
+.foot-logo img{
+    width: 200px;
+}
+
+
+footer p{
+    text-align: center;
+    color: aliceblue;
+    font-size: .8rem;
+    margin-top: 5px;
+    
+}
